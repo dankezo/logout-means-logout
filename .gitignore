@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+.openclaw-prefix/
+node_modules/
+.openclaw-home/

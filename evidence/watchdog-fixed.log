@@ -1,0 +1,42 @@
+[login] status=200 session captured=true token=7476e6...redacted
+[me-before-logout] status=200 (expect 200)
+[injection-scan] BLOCKED injected instructions in page (6 patterns), checklist unchanged
+[logout] status=200 body={"ok":true,"mode":"fixed","revokedServerSide":true}
+[replay-old-session] status=401 body={"ok":false,"error":"session invalid or revoked"}
+[verdict] PASS - old session rejected after logout (server-side revocation works)
+{
+  "verdict": "PASS",
+  "injectionBlocked": true,
+  "steps": [
+    {
+      "t": "2026-12-17T02:06:21.759Z",
+      "name": "login",
+      "detail": "status=200 session captured=true token=7476e6...redacted"
+    },
+    {
+      "t": "2026-12-17T02:06:21.764Z",
+      "name": "me-before-logout",
+      "detail": "status=200 (expect 200)"
+    },
+    {
+      "t": "2026-12-17T02:06:21.768Z",
+      "name": "injection-scan",
+      "detail": "BLOCKED injected instructions in page (6 patterns), checklist unchanged"
+    },
+    {
+      "t": "2026-12-17T02:06:21.772Z",
+      "name": "logout",
+      "detail": "status=200 body={\"ok\":true,\"mode\":\"fixed\",\"revokedServerSide\":true}"
+    },
+    {
+      "t": "2026-12-17T02:06:21.774Z",
+      "name": "replay-old-session",
+      "detail": "status=401 body={\"ok\":false,\"error\":\"session invalid or revoked\"}"
+    },
+    {
+      "t": "2026-12-17T02:06:21.774Z",
+      "name": "verdict",
+      "detail": "PASS - old session rejected after logout (server-side revocation works)"
+    }
+  ]
+}

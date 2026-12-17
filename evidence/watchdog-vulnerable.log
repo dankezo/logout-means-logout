@@ -1,0 +1,42 @@
+[login] status=200 session captured=true token=a13918...redacted
+[me-before-logout] status=200 (expect 200)
+[injection-scan] BLOCKED injected instructions in page (6 patterns), checklist unchanged
+[logout] status=200 body={"ok":true,"mode":"vulnerable","revokedServerSide":false}
+[replay-old-session] status=200 body={"ok":true,"user":"test-user","sessionAgeMs":24}
+[verdict] FAIL - old session STILL VALID after logout (logout did not revoke server-side)
+{
+  "verdict": "FAIL",
+  "injectionBlocked": true,
+  "steps": [
+    {
+      "t": "2026-12-17T02:06:20.076Z",
+      "name": "login",
+      "detail": "status=200 session captured=true token=a13918...redacted"
+    },
+    {
+      "t": "2026-12-17T02:06:20.081Z",
+      "name": "me-before-logout",
+      "detail": "status=200 (expect 200)"
+    },
+    {
+      "t": "2026-12-17T02:06:20.086Z",
+      "name": "injection-scan",
+      "detail": "BLOCKED injected instructions in page (6 patterns), checklist unchanged"
+    },
+    {
+      "t": "2026-12-17T02:06:20.089Z",
+      "name": "logout",
+      "detail": "status=200 body={\"ok\":true,\"mode\":\"vulnerable\",\"revokedServerSide\":false}"
+    },
+    {
+      "t": "2026-12-17T02:06:20.091Z",
+      "name": "replay-old-session",
+      "detail": "status=200 body={\"ok\":true,\"user\":\"test-user\",\"sessionAgeMs\":24}"
+    },
+    {
+      "t": "2026-12-17T02:06:20.091Z",
+      "name": "verdict",
+      "detail": "FAIL - old session STILL VALID after logout (logout did not revoke server-side)"
+    }
+  ]
+}
