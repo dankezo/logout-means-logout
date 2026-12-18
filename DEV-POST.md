@@ -1,12 +1,15 @@
 ---
 title: "Logout Means Logout: I taught OpenClaw to catch sessions that refuse to die"
-published: false
+published: true
 tags: openclawchallenge, security, agents, opensource
 ---
 
-<!-- DRAFT for owner review. Do not publish until approved. Track: Workshop Wonders. -->
 
-## The session that would not die
+*This is a submission for the [OpenClaw Challenge: Round 2](https://dev.to/challenges/openclaw-2026-12-16).*
+
+## What it does
+
+### The session that would not die
 
 I once reported a session bug to a production team: log out, and the
 session stayed valid far longer than anyone expected. The browser dropped
@@ -20,12 +23,11 @@ log out, you see the login screen, you move on. Nobody replays the old
 token. So I built an agent workflow that does exactly that, every time,
 with evidence.
 
-This is my entry for the OpenClaw Challenge Round 2, Workshop Wonders
-track. Code: https://github.com/dankezo/logout-means-logout
+Code: https://github.com/dankezo/logout-means-logout
 
-<!-- VIDEO: embed 2-3 minute demo here -->
+## How it works
 
-## The design rule: the LLM never grades its own homework
+### The design rule: the LLM never grades its own homework
 
 Security checks fail in a specific way when an LLM is in charge: the model
 reads a page, the page says "all good", the model reports PASS. So I split
@@ -53,7 +55,12 @@ Two more guardrails from my own toolbox:
   free-form clicking. In this demo that role is described, not run; the
   watchdog talks HTTP directly.
 
-## The demo
+## Demo
+
+{% embed https://asciinema.org/a/1276665 %}
+
+A real terminal session, uncut verdicts: vulnerable mode FAILs, fixed mode PASSes, then OpenClaw runs both modes itself. Pause and copy any command straight from the player.
+
 
 The target is a tiny local app with two modes. Same code, one flag.
 
@@ -73,7 +80,16 @@ OpenRouter model. It orchestrated both watchdog runs and reported back
 FAIL, then PASS. The logs are in the repo under `evidence/`, tokens
 redacted.
 
-## Run it yourself
+## Track
+
+Workshop Wonders. This is a developer-workflow automation: a security
+regression check that teams can run in CI, built as an OpenClaw skill
+(`openclaw/SKILL.md`) plus a deterministic watchdog. It fits Workshop
+Wonders because it supercharges a real, boring, easily-skipped part of
+software work - verifying that logout actually revokes sessions - and
+produces evidence a reviewer can trust.
+
+## Setup
 
 Zero dependencies, Node 18+:
 
@@ -89,7 +105,7 @@ BASE=http://127.0.0.1:8791 node demo/watchdog.mjs   # expect PASS, exit 0
 Then point OpenClaw at `openclaw/SKILL.md` and let it run the checklist
 and write the report.
 
-## What the report recommends
+### What the report recommends
 
 When the watchdog fails a target, the fix list is short and boring, which
 is the point:
@@ -98,6 +114,21 @@ is the point:
 2. Rotate session ids on privilege change.
 3. Keep session TTL short, and absolute, not just idle.
 4. Put this watchdog in CI so the regression cannot come back quietly.
+
+## Agent Session
+
+OpenClaw 2026.12.13 ran the full checklist end-to-end on a free
+OpenRouter model (`openrouter/free`): it orchestrated both watchdog
+runs and reported FAIL for vulnerable mode, then PASS for fixed mode.
+The run log is in the repo at `evidence/openclaw-run.log`, tokens
+redacted. No paid service is required to reproduce this; any model
+OpenClaw supports will do, including a local one.
+
+Disclosure: the injection guard in this demo is a local deterministic
+scanner with an adapter point for my pre-existing antiRea library;
+Agent Inspecto (my pre-existing browser tool) is described as the
+constrained-action role, not run in this demo. The demo app, watchdog,
+and OpenClaw skill were built for this challenge.
 
 ## Lessons
 
